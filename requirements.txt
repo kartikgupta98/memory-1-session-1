@@ -3,3 +3,4 @@ langchain-core==0.3.86
 python-dotenv==1.2.1
 redis==5.2.1
 ipykernel
+notebook==7.5.3

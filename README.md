@@ -74,9 +74,19 @@ Open `.env` and fill in:
 
 ### 5. Open the notebooks
 
-Open the folder in VS Code (or run `jupyter notebook`), open a notebook, pick the **.venv** kernel, and choose **Run All**.
+Use either VS Code or Jupyter in the browser.
 
-Run them in this order:
+**VS Code:** open the folder, open a notebook, click **Select Kernel** (top right) → **Python Environments** → **.venv**, then choose **Run All**. You need the **Python** and **Jupyter** extensions.
+
+**Jupyter in the browser:** with the venv still active, run:
+
+```bash
+jupyter notebook
+```
+
+Your browser opens on the project folder. Open a notebook and choose **Run → Run All Cells**. Because Jupyter is installed in the venv, it already uses the venv's packages.
+
+Run the notebooks in this order:
 
 1. `history_list_demo.ipynb`
 2. `redis_demo.ipynb`
@@ -114,3 +124,4 @@ Then set `REDIS_URL=redis://localhost:6379` in `.env`.
 - **`KeyError: 'OPEN_ROUTER_API_KEY'`**: `.env` is missing or the key is empty. Check that `.env` sits next to the notebooks.
 - **`redis.exceptions.ConnectionError`**: check `REDIS_URL`. Upstash URLs start with `rediss://` (two s's).
 - **`ModuleNotFoundError`**: the notebook is not using the `.venv` kernel. Pick it from the kernel selector at the top right.
+- **`jupyter` is not recognized**: the venv is not active. Activate it (step 2) and run `jupyter notebook` again.
